@@ -17,6 +17,7 @@ body {
 .container {
     text-align: center;
     padding: 2rem;
+    position: relative;
 }
 
 h1 {
@@ -152,4 +153,99 @@ h1 {
     font-size: 1.8rem;
     font-weight: 700;
     color: #1a1a1a;
+}
+
+/* Night mode toggle */
+#night-toggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#night-toggle:hover {
+    border-color: #b91c3a;
+    transform: scale(1.1);
+}
+
+/* Dark theme */
+body.dark {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+body.dark .container h1 {
+    color: #e0e0e0;
+}
+
+body.dark .status {
+    color: #e8657a;
+}
+
+body.dark .cell {
+    background: #16213e;
+    border-color: #0f3460;
+    color: #e0e0e0;
+}
+
+body.dark .cell:hover {
+    background: #1a2a4a;
+}
+
+body.dark .cell.x {
+    color: #e8657a;
+}
+
+body.dark .cell.o {
+    color: #5dade2;
+}
+
+body.dark .cell.win {
+    background: #2a1a2e;
+    border-color: #e8657a;
+}
+
+body.dark #restart {
+    background: #e8657a;
+}
+
+body.dark #restart:hover {
+    background: #d44a66;
+}
+
+body.dark .mode-btn {
+    border-color: #555;
+    color: #aaa;
+}
+
+body.dark .mode-btn.active {
+    background: #5dade2;
+    border-color: #5dade2;
+    color: #fff;
+}
+
+body.dark .mode-btn:hover {
+    border-color: #e8657a;
+}
+
+body.dark .score .label {
+    color: #999;
+}
+
+body.dark .score .value {
+    color: #e0e0e0;
+}
+
+body.dark #night-toggle {
+    border-color: #555;
 }

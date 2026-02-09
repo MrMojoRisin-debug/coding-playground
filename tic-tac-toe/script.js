@@ -132,7 +132,23 @@ function setMode(computer) {
     restart();
 }
 
+const nightToggle = document.getElementById('night-toggle');
+
+function toggleNightMode() {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    nightToggle.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('nightMode', isDark);
+}
+
+// Restore saved preference
+if (localStorage.getItem('nightMode') === 'true') {
+    document.body.classList.add('dark');
+    nightToggle.textContent = '☀️';
+}
+
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
 restartBtn.addEventListener('click', restart);
 pvpBtn.addEventListener('click', () => setMode(false));
 pvcBtn.addEventListener('click', () => setMode(true));
+nightToggle.addEventListener('click', toggleNightMode);
